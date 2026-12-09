@@ -8,8 +8,8 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://code.usgs.gov/ghsc/esi/esi-core/-/archive/v${{ version }}/esi-core-v${{ version }}.tar.gz
-  sha256: e6178b0e74d72ba5792f1ca5a6268870afd657005fac69ac1848d2b643227896
+  url: https://files.pythonhosted.org/packages/source/e/esi-core/esi_core-${{ version }}.tar.gz
+  sha256: 3fbf225e9024b85ed6d19774497134d8227b03933d946d22eb776075e97a432e
 
 build:
   script:
@@ -22,7 +22,7 @@ build:
       then:
         - export OMP_PREFIX=${PREFIX}
     - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
-  number: 0
+  number: 1
   skip: match(python, ">=3.14")
 
 requirements:
